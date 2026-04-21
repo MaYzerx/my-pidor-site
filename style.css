@@ -1,0 +1,45 @@
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background: #111;
+    color: #eee;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden; /* Чтобы не было полос прокрутки */
+    cursor: none; /* Скрываем стандартный курсор */
+}
+
+.content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+h1 { font-size: 5rem; text-transform: uppercase; margin-bottom: 0; }
+button { margin-top: 20px; padding: 10px 20px; background: none; border: 2px solid #ff4444; color: #ff4444; cursor: none; }
+
+/* Наш кастомный курсор - "воронка" */
+.cursor-lens {
+    position: fixed;
+    width: 150px; /* Размер зоны искажения */
+    height: 150px;
+    background: radial-gradient(circle, rgba(0,0,0,1) 0%, rgba(0,0,0,0.5) 40%, rgba(0,0,0,0) 70%);
+    border-radius: 50%;
+    pointer-events: none; /* Чтобы мышка "проходила сквозь" него */
+    z-index: 1000; /* Всегда сверху */
+    transform: translate(-50%, -50%); /* Центрируем курсор */
+    
+    /* Применяем наш SVG фильтр к самому курсору */
+    filter: url(#black-hole-filter); 
+    
+    opacity: 0; /* Изначально скрыт */
+    transition: opacity 0.3s;
+}
+
+body:hover .cursor-lens {
+    opacity: 1; /* Показываем при наведении на сайт */
+}
